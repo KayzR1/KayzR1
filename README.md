@@ -10,7 +10,6 @@ Applied Math + CS @ UNC Chapel Hill ('29). I build simulations, agents, and tool
 - **[Heelsville](https://github.com/KayzR1/heelsville)**: browser-playable 3D UNC campus built from OpenStreetMap, Overture building heights, and USGS terrain.
 - **[Frank](https://frankwebsite-pi.vercel.app)**: iMessage assistant for UNC students.
 - **[swiftVision](https://github.com/KayzR1/swiftVision)**: control your Mac with hand gestures through the webcam.
-- **Build RTP**: co-founded North Carolina's first high school accelerator.
 
 ### Stack
 TypeScript · Python · Swift · JavaScript
