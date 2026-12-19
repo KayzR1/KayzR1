@@ -12,6 +12,6 @@ Applied Math + CS @ UNC Chapel Hill ('29). I build simulations, agents, and tool
 - **[swiftVision](https://github.com/KayzR1/swiftVision)**: control your Mac with hand gestures through the webcam.
 
 ### Stack
-TypeScript · Python · Swift · JavaScript
+Python · TypeScript · Swift · JavaScript
 
 📫 kartavya@unc.edu · [LinkedIn](https://linkedin.com/in/kartavya-hirani) · [kartavyahirani.com](https://kartavyahirani.com)
