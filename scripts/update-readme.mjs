@@ -18,13 +18,6 @@ const line = (p) => `- **[${p.name}](${p.url})**${p.live ? ` ([live demo](${p.li
 const list = ordered.map(line).join('\n');
 
 const readme = fs.readFileSync('README.md', 'utf8');
-let next;
-if (readme.includes(START) && readme.includes(END)) {
-  next = readme.replace(new RegExp(`${START}[\\s\\S]*?${END}`), `${START}\n${list}\n${END}`);
-} else {
-  // first run: wrap the existing list (the "- **[" lines) in markers
-  const m = readme.match(/(^- \*\*\[.*\n?)+/m);
-  if (!m) throw new Error('Could not find the project list in README.md');
-  next = readme.replace(m[0], `${START}\n${list}\n${END}\n`);
-}
+if (!readme.includes(START) || !readme.includes(END)) throw new Error(`README.md is missing the ${START} and ${END} markers; leaving it alone`);
+const next = readme.replace(new RegExp(`${START}[\\s\\S]*?${END}`), `${START}\n${list}\n${END}`);
 if (next !== readme) { fs.writeFileSync('README.md', next); console.log('README updated.'); } else console.log('README already up to date.');
