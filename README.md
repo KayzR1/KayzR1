@@ -1,6 +1,6 @@
 # Kartavya Hirani
 
-Applied Math + CS @ UNC Chapel Hill ('29). I build simulations, agents, and tools people actually use.
+Applied Math + CS @ UNC Chapel Hill ('29).
 
 **Currently:** building Frank and Skylane · exploring defense tech and autonomous drones
 
