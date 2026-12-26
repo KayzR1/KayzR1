@@ -9,7 +9,7 @@ import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const script = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'scripts', 'update-readme.mjs');
-const data = { readme_order: ['b'], projects: [{ slug: 'a', name: 'A', url: 'https://x/a', readme: 'First.' }, { slug: 'b', name: 'B', url: 'https://x/b', live: 'https://x/live', readme: 'Second.' }] };
+const data = { readme_order: ['b'], projects: [{ slug: 'a', name: 'A', url: 'https://x/a', readme: 'First.' }, { slug: 'b', name: 'B', url: 'https://x/b', live: 'https://x/live', readme: 'Second.' }, { slug: 'h', name: 'H', url: 'https://x/h', readme: 'Hidden.', hidden: true }, { slug: 'n', name: 'N', url: 'https://x/n', readme: 'Newly added.', new: true }] };
 let server, url;
 before(async () => { server = http.createServer((q, r) => r.end(JSON.stringify(data))); await new Promise((ok) => server.listen(0, '127.0.0.1', ok)); url = `http://127.0.0.1:${server.address().port}/`; });
 after(() => server.close());
@@ -25,7 +25,7 @@ test('rewrites only the text between the markers', async () => {
   const before_ = 'Intro\n\n**Currently:** x\n\n<!-- projects:start -->\n- old\n<!-- projects:end -->\n\nOutro\n';
   const r = await run(before_);
   assert.equal(r.status, 0);
-  assert.equal(r.readme, 'Intro\n\n**Currently:** x\n\n<!-- projects:start -->\n- **[B](https://x/b)** ([live demo](https://x/live)): Second.\n- **[A](https://x/a)**: First.\n<!-- projects:end -->\n\nOutro\n');
+  assert.equal(r.readme, 'Intro\n\n**Currently:** x\n\n<!-- projects:start -->\n- **[B](https://x/b)** ([live demo](https://x/live)): Second.\n- **[A](https://x/a)**: First.\n- **[N](https://x/n)**: Newly added.\n<!-- projects:end -->\n\nOutro\n');
 });
 
 test('stops with an error and leaves the README alone when a marker is missing', async () => {
