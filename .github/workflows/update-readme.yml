@@ -16,6 +16,8 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/update-readme.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Commit only if something changed
         run: |
           if git diff --quiet; then echo "No changes."; exit 0; fi

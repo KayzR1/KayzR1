@@ -2,10 +2,14 @@
 // Only the text between the two markers changes. Run: node scripts/update-readme.mjs
 import fs from 'node:fs';
 
-const SRC = process.env.PROJECTS_URL || 'https://raw.githubusercontent.com/KayzR1/website/main/projects.json';
+// The GitHub API, not raw.githubusercontent.com: raw is cached for about five minutes, so a run started right after a
+// save or a sync could still read the old file. The API answers with the file as it is on main right now.
+const SRC = process.env.PROJECTS_URL || 'https://api.github.com/repos/KayzR1/website/contents/projects.json?ref=main';
+const headers = { Accept: 'application/vnd.github.raw+json', 'Cache-Control': 'no-cache', 'X-GitHub-Api-Version': '2022-11-28' };
+if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`; // only to lift the rate limit; the repo is public
 const START = '<!-- projects:start -->', END = '<!-- projects:end -->';
 
-const res = await fetch(SRC);
+const res = await fetch(SRC, { headers });
 if (!res.ok) throw new Error(`Could not fetch projects.json (${res.status})`);
 const data = JSON.parse(await res.text());
 if (!Array.isArray(data.projects) || !data.projects.length) throw new Error('projects.json has no projects; leaving README alone');
